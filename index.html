@@ -254,6 +254,41 @@
     #musicPill.playing .eq-bars span:nth-child(2) { animation: eq 0.6s infinite alternate 0.2s; }
     #musicPill.playing .eq-bars span:nth-child(3) { animation: eq 0.9s infinite alternate 0.4s; }
     @keyframes eq { from { height: 3px; } to { height: 12px; } }
+
+    /* Multi-Atmosphere Visual Effects */
+    .fx-snow {
+      position: absolute; top: -20px; border-radius: 50%;
+      background: radial-gradient(circle, #fffbeb 0%, rgba(253, 230, 138, 0.4) 70%, transparent 100%);
+      box-shadow: 0 0 8px rgba(254, 243, 199, 0.6);
+      animation: fallDown linear forwards;
+    }
+    .fx-petal {
+      position: absolute; top: -25px; border-radius: 150% 0 150% 0;
+      background: linear-gradient(135deg, rgba(254, 205, 211, 0.85), rgba(225, 29, 72, 0.45));
+      animation: petalFlutter linear forwards;
+    }
+    .fx-firefly {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, rgba(245, 158, 11, 0.3) 65%, transparent 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+      animation: fireflyGlow ease-in-out forwards;
+    }
+    @keyframes fallDown {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(110vh) translateX(35px); opacity: 0; }
+    }
+    @keyframes petalFlutter {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      50% { transform: translateY(55vh) translateX(-30px) rotate(180deg); }
+      100% { transform: translateY(112vh) translateX(25px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes fireflyGlow {
+      0% { transform: scale(0.4) translateY(0); opacity: 0; }
+      40% { transform: scale(1.15) translateY(-25px); opacity: 0.9; }
+      100% { transform: scale(0.5) translateY(-55px); opacity: 0; }
+    }
   </style>
 </head>
 <body>
@@ -345,7 +380,7 @@
         </div>
       </div>
       <div style="text-align:center;margin-top:18px;">
-        <button class="btn-secondary" onclick="releaseBalloons(14)">🎈 Release Warm Wishes</button>
+        <button class="btn-secondary" id="vibeSwitchBtn" onclick="cycleAtmosphere()">✨ Switch Atmosphere (Balloons)</button>
       </div>
     </section>
 
@@ -468,31 +503,95 @@
       document.getElementById("copyStatus").innerText = "Copied! Paste it in Instagram DM or screenshot this card.";
     }
 
-    /* Floating Champagne & Rose Balloons */
+    /* 5-Mode Dynamic Atmosphere Engine (Balloons -> Snow -> Rose Petals -> Fireflies -> Champagne Sparks) */
     const balloonLayer = document.getElementById("balloonLayer");
     const balloonColors = [
       "radial-gradient(circle at 30% 30%, rgba(254,243,199,0.75), rgba(245,158,11,0.35))",
       "radial-gradient(circle at 30% 30%, rgba(254,205,211,0.75), rgba(225,29,72,0.32))",
       "radial-gradient(circle at 30% 30%, rgba(253,230,138,0.7), rgba(180,83,9,0.32))"
     ];
-    function spawnBalloon() {
-      const b = document.createElement("div");
-      b.className = "balloon";
-      const size = 26 + Math.random() * 26;
-      const dur = 9 + Math.random() * 7;
-      b.style.width = size + "px";
-      b.style.height = (size * 1.22) + "px";
-      b.style.left = (Math.random() * 94) + "vw";
-      b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
-      b.style.animationDuration = dur + "s";
-      balloonLayer.appendChild(b);
-      setTimeout(() => b.remove(), dur * 1000);
+    const modes = [
+      { id: "balloons", label: "🎈 Balloons" },
+      { id: "snow",     label: "❄️ Golden Snow" },
+      { id: "petals",   label: "🌸 Rose Petals" },
+      { id: "firefly",  label: "✨ Fireflies" },
+      { id: "sparks",   label: "🥂 Starlight Sparks" }
+    ];
+    let currentModeIdx = 0;
+
+    function spawnParticle(forcedMode) {
+      const mode = forcedMode || modes[currentModeIdx].id;
+      const el = document.createElement("div");
+
+      if (mode === "balloons") {
+        el.className = "balloon";
+        const size = 24 + Math.random() * 24;
+        const dur = 8 + Math.random() * 6;
+        el.style.width = size + "px";
+        el.style.height = (size * 1.22) + "px";
+        el.style.left = (Math.random() * 94) + "vw";
+        el.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        el.style.animationDuration = dur + "s";
+        balloonLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000);
+      } else if (mode === "snow") {
+        el.className = "fx-snow";
+        const size = 5 + Math.random() * 7;
+        const dur = 6 + Math.random() * 5;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = (Math.random() * 98) + "vw";
+        el.style.animationDuration = dur + "s";
+        balloonLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000);
+      } else if (mode === "petals") {
+        el.className = "fx-petal";
+        const size = 12 + Math.random() * 10;
+        const dur = 7 + Math.random() * 5;
+        el.style.width = size + "px";
+        el.style.height = (size * 0.75) + "px";
+        el.style.left = (Math.random() * 96) + "vw";
+        el.style.animationDuration = dur + "s";
+        balloonLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000);
+      } else if (mode === "firefly") {
+        el.className = "fx-firefly";
+        const size = 8 + Math.random() * 10;
+        const dur = 4 + Math.random() * 3;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = (10 + Math.random() * 80) + "vw";
+        el.style.top = (15 + Math.random() * 70) + "vh";
+        el.style.animationDuration = dur + "s";
+        balloonLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000);
+      } else {
+        el.innerText = Math.random() > 0.5 ? "✨" : "🥂";
+        el.style.cssText = `position:absolute;bottom:-20px;left:${Math.random()*95}vw;font-size:${14+Math.random()*12}px;animation:floatUp ${6+Math.random()*4}s linear forwards;`;
+        balloonLayer.appendChild(el);
+        setTimeout(() => el.remove(), 9500);
+      }
     }
+
     function releaseBalloons(count = 12) {
-      for (let i = 0; i < count; i++) setTimeout(spawnBalloon, i * 160);
+      for (let i = 0; i < count; i++) setTimeout(() => spawnParticle(), i * 130);
     }
-    setInterval(spawnBalloon, 2400);
-    releaseBalloons(6);
+
+    function cycleAtmosphere() {
+      currentModeIdx = (currentModeIdx + 1) % modes.length;
+      const btn = document.getElementById("vibeSwitchBtn");
+      if (btn) btn.innerText = "✨ Switch Atmosphere (" + modes[currentModeIdx].label + ")";
+      releaseBalloons(14);
+    }
+
+    /* Automatically rotate atmosphere every 12 seconds + spawn gently */
+    setInterval(() => spawnParticle(), 950);
+    setInterval(() => {
+      currentModeIdx = (currentModeIdx + 1) % modes.length;
+      const btn = document.getElementById("vibeSwitchBtn");
+      if (btn) btn.innerText = "✨ Switch Atmosphere (" + modes[currentModeIdx].label + ")";
+    }, 12000);
+    releaseBalloons(8);
 
     /* Tap-to-Flip Icebreaker Cards */
     function flipCard(el, title, body) {
