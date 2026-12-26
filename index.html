@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow" />
   <title>Ravula Sai Deekshith Reddy</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
@@ -163,11 +163,53 @@
     }
     .btn-secondary:hover { background: rgba(251, 191, 36, 0.18); }
     footer { text-align: center; font-size: 0.8rem; color: #a8a29e; margin-top: 8px; }
+
+    /* Floating Translucent Balloons Layer */
+    #balloonLayer { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .balloon {
+      position: absolute; bottom: -90px; border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.55; filter: blur(0.3px);
+      animation: floatUp linear forwards;
+    }
+    .balloon::after {
+      content: ""; position: absolute; bottom: -18px; left: 50%; width: 1px; height: 18px;
+      background: rgba(253, 230, 138, 0.35);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-118vh) translateX(28px) rotate(8deg); opacity: 0; }
+    }
+
+    /* 3D Tilt & Golden Sheen on Photo Cards */
+    .photo-item { position: relative; transform-style: preserve-3d; }
+    .photo-item::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: linear-gradient(115deg, transparent 30%, rgba(253, 230, 138, 0.22) 50%, transparent 70%);
+      transform: translateX(-100%); transition: transform 0.65s ease;
+    }
+    .photo-item:hover::before { transform: translateX(100%); }
+
+    /* Interactive Icebreaker Flip Cards */
+    .ice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
+    .ice-card {
+      padding: 20px; border-radius: 18px; cursor: pointer; text-align: center;
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(9,6,8,0.7));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+    .ice-card:hover { transform: translateY(-4px); border-color: #fbbf24; }
+    .ice-card.flipped {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(159, 18, 57, 0.24));
+      border-color: #fde68a;
+    }
   </style>
 </head>
 <body>
   <div class="aurora"></div>
   <canvas id="dustCanvas"></canvas>
+  <div id="balloonLayer"></div>
 
   <main class="wrap">
     <!-- 1. WARM LUXURY INTRO & REAL-LIFE FACTS -->
@@ -219,6 +261,34 @@
           <img src="water.jpeg" alt="Calm water" />
           <span>Slowing down by the water</span>
         </div>
+      </div>
+    </section>
+
+    
+    <!-- ICEBREAKERS & BALLOON WISH LAUNCHER -->
+    <section class="card">
+      <span class="kicker">Tap To Reveal • Conversation Starters</span>
+      <h2>Three little things about me</h2>
+      <p style="margin-bottom:14px;">Tap any card to flip it open—and feel free to launch a few celebratory balloons while you're here.</p>
+      <div class="ice-grid">
+        <div class="ice-card" onclick="flipCard(this, '🏓 Table Tennis Rule', 'I take spin serves way too seriously—unless I am teaching you, then you automatically win.')">
+          <div style="font-size:1.6rem;margin-bottom:6px;">🏓</div>
+          <strong style="color:#fde68a;">Tap to Reveal #1</strong>
+          <p style="font-size:0.84rem;margin-top:4px;">My favorite weekend rally</p>
+        </div>
+        <div class="ice-card" onclick="flipCard(this, '♟️ Chess Philosophy', 'Patience beats speed. Whether on a 64-square board or in life, I value thoughtful moves.')">
+          <div style="font-size:1.6rem;margin-bottom:6px;">♟️</div>
+          <strong style="color:#fde68a;">Tap to Reveal #2</strong>
+          <p style="font-size:0.84rem;margin-top:4px;">How I think &amp; unwind</p>
+        </div>
+        <div class="ice-card" onclick="flipCard(this, '🌙 Hyderabad Nights', 'Nothing beats a late-evening drive around Necklace Road or Jubilee Hills with good music and zero rush.')">
+          <div style="font-size:1.6rem;margin-bottom:6px;">🌙</div>
+          <strong style="color:#fde68a;">Tap to Reveal #3</strong>
+          <p style="font-size:0.84rem;margin-top:4px;">My favorite reset ritual</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px;">
+        <button class="btn-secondary" onclick="releaseBalloons(14)">🎈 Release Warm Wishes</button>
       </div>
     </section>
 
@@ -277,7 +347,7 @@
       </a>
     </section>
 
-    <footer>Ravula Sai Deekshith Reddy • Unlisted Personal Page</footer>
+    <footer>Ravula Sai Deekshith Reddy • Hyderabad, India</footer>
   </main>
 
   <script>
@@ -340,6 +410,52 @@
       navigator.clipboard.writeText(text);
       document.getElementById("copyStatus").innerText = "Copied! Paste it in Instagram DM or screenshot this card.";
     }
+
+    /* Floating Champagne & Rose Balloons */
+    const balloonLayer = document.getElementById("balloonLayer");
+    const balloonColors = [
+      "radial-gradient(circle at 30% 30%, rgba(254,243,199,0.75), rgba(245,158,11,0.35))",
+      "radial-gradient(circle at 30% 30%, rgba(254,205,211,0.75), rgba(225,29,72,0.32))",
+      "radial-gradient(circle at 30% 30%, rgba(253,230,138,0.7), rgba(180,83,9,0.32))"
+    ];
+    function spawnBalloon() {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      const size = 26 + Math.random() * 26;
+      const dur = 9 + Math.random() * 7;
+      b.style.width = size + "px";
+      b.style.height = (size * 1.22) + "px";
+      b.style.left = (Math.random() * 94) + "vw";
+      b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      b.style.animationDuration = dur + "s";
+      balloonLayer.appendChild(b);
+      setTimeout(() => b.remove(), dur * 1000);
+    }
+    function releaseBalloons(count = 12) {
+      for (let i = 0; i < count; i++) setTimeout(spawnBalloon, i * 160);
+    }
+    setInterval(spawnBalloon, 2400);
+    releaseBalloons(6);
+
+    /* Tap-to-Flip Icebreaker Cards */
+    function flipCard(el, title, body) {
+      el.classList.add("flipped");
+      el.innerHTML = `<strong style="color:#fef3c7;font-size:0.98rem;display:block;margin-bottom:6px;">${title}</strong><p style="color:#f5f5f4;font-size:0.86rem;line-height:1.55;">${body}</p>`;
+      releaseBalloons(4);
+    }
+
+    /* Subtle 3D Tilt on Photo Cards */
+    document.querySelectorAll(".photo-item, .avatar-ring").forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
   </script>
 </body>
 </html>
