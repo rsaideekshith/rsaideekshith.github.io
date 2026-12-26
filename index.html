@@ -355,6 +355,7 @@
           <span class="fact-pill">🏓 Table Tennis</span>
           <span class="fact-pill">♟️ Chess</span>
           <span class="fact-pill">🥗 Fitness &amp; Clean Eating</span>
+          <span class="fact-pill">🌿 Non-Smoker &amp; Non-Drinker</span>
           <span class="fact-pill">📏 177 cm • 70 kg</span>
         </div>
       </div>
@@ -365,7 +366,7 @@
       <span class="kicker">How I See Life &amp; Partnership</span>
       <h2>Simple things that matter most to me</h2>
       <p style="margin-bottom:12px;">
-        Outside of work, I enjoy fast rallies at the table tennis table, quiet games of chess, staying healthy, and late-evening drives with good music.
+        Outside of work, I enjoy fast rallies at the table tennis table, quiet games of chess, living a clean, smoke-free and alcohol-free lifestyle, and late-evening drives with good music.
       </p>
       <p>
         In a partner, I value <strong>honesty, loyalty, kindness, and genuine understanding</strong>—someone who feels like a best friend first, where conversations flow easily and we grow together without pretense.
@@ -550,7 +551,7 @@
       { id: "snow",     label: "❄️ Golden Snow" },
       { id: "petals",   label: "🌸 Rose Petals" },
       { id: "firefly",  label: "✨ Fireflies" },
-      { id: "sparks",   label: "🥂 Starlight Sparks" }
+      { id: "sparks",   label: "🌟 Starlight Sparks" }
     ];
     let currentModeIdx = 0;
 
@@ -601,7 +602,7 @@
         balloonLayer.appendChild(el);
         setTimeout(() => el.remove(), dur * 1000);
       } else {
-        el.innerText = Math.random() > 0.5 ? "✨" : "🥂";
+        el.innerText = Math.random() > 0.5 ? "✨" : "🌟";
         el.style.cssText = `position:absolute;bottom:-20px;left:${Math.random()*95}vw;font-size:${14+Math.random()*12}px;animation:floatUp ${6+Math.random()*4}s linear forwards;`;
         balloonLayer.appendChild(el);
         setTimeout(() => el.remove(), 9500);
