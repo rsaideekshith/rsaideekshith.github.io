@@ -3,322 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="mL3oq1mg0O7StcIOLc-x22creG7Qm2ziTl_mpi6fUqY" />
-  <title>Ravula Sai Deekshith Reddy | AI Infrastructure Architect &amp; Golden Boy</title>
-  <meta name="description" content="Official luxury portfolio, hobbies (Table Tennis, Chess, Fitness), and interactive chemistry quiz by Ravula Sai Deekshith Reddy (Golden Boy)." />
-  <meta name="author" content="Ravula Sai Deekshith Reddy" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ravula Sai Deekshith Reddy</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #26221e;
+      --muted: #685f57;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #ebe3d7;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh; font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(190, 18, 60, 0.42) 0%, transparent 48%),
-        radial-gradient(ellipse at 85% 12%, rgba(217, 119, 6, 0.28) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 100%, rgba(136, 19, 55, 0.45) 0%, #060205 72%);
-      background-color: #060205; color: #f8fafc; line-height: 1.7; overflow-x: hidden; padding: 48px 18px 84px;
+      font-family: "Inter", -apple-system, sans-serif;
+      background-color: var(--bg); color: var(--ink);
+      line-height: 1.7; padding: 36px 16px 72px;
+      -webkit-font-smoothing: antialiased;
     }
-    #bokehCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    .container { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 38px; }
-    header { text-align: center; }
-    .monogram {
-      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: "Cinzel", serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 2px;
-      color: #fef08a; border: 1.5px solid rgba(251, 191, 36, 0.7);
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(9, 3, 8, 0.88));
-      box-shadow: 0 0 32px rgba(245, 158, 11, 0.35);
-    }
-    .crown-pill {
-      display: inline-block; padding: 8px 22px; border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(244, 63, 94, 0.22));
-      border: 1px solid rgba(251, 191, 36, 0.48); color: #fde68a; font-size: 11px; font-weight: 700; letter-spacing: 2.8px; text-transform: uppercase;
-    }
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif; margin-top: 18px; font-size: clamp(2.9rem, 6vw, 4.6rem);
-      font-weight: 700; line-height: 1.06;
-      background: linear-gradient(120deg, #fffbeb 0%, #fde68a 38%, #fecdd3 72%, #f59e0b 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .subtitle { color: #e2e8f0; max-width: 640px; margin: 14px auto 0; font-size: 1.05rem; opacity: 0.92; }
+    .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
     .card {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(251, 191, 36, 0.28);
-      border-radius: 28px; padding: 34px; backdrop-filter: blur(22px);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px;
+      box-shadow: 0 10px 30px rgba(38, 34, 30, 0.04);
     }
-    .card:hover { border-color: rgba(251, 191, 36, 0.55); }
-    .section-kicker { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #fda4af; display: block; margin-bottom: 6px; }
-    .section-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.2rem; font-weight: 700; color: #fef08a; margin-bottom: 16px; }
-    .profile-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 34px; background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(136,19,55,0.22)); }
-    .portrait-ring { width: 225px; height: 285px; border-radius: 24px; padding: 3.5px; background: linear-gradient(135deg, #fef08a, #f43f5e, #d97706); box-shadow: 0 22px 55px rgba(244,63,94,0.42); flex-shrink: 0; margin: 0 auto; }
-    .portrait-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
-    .profile-info { flex: 1; min-width: 270px; }
-    .profile-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; font-weight: 700; color: #fffbeb; line-height: 1.12; }
-    .profile-tagline { color: #fde68a; font-size: 0.92rem; font-weight: 600; letter-spacing: 1px; margin-top: 4px; }
-    .profile-bio { color: #e2e8f0; font-size: 0.98rem; margin: 14px 0 18px; }
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
-    .stat-chip { padding: 11px 14px; border-radius: 14px; background: rgba(6,2,5,0.68); border: 1px solid rgba(251,191,36,0.26); }
-    .stat-chip span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.4px; color: #fda4af; }
-    .stat-chip strong { color: #fef08a; font-size: 0.96rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .pillar { background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(6,2,5,0.75)); border: 1px solid rgba(253,164,175,0.25); border-radius: 20px; padding: 24px; transition: transform 0.3s ease; }
-    .pillar:hover { transform: translateY(-5px); }
-    .pillar-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
-    .pillar h3 { color: #fecdd3; font-size: 1.15rem; margin-bottom: 8px; }
-    .pillar p { color: #cbd5e1; font-size: 0.92rem; }
-    .quiz-q { margin-bottom: 20px; padding: 18px; border-radius: 18px; background: rgba(6,2,5,0.62); border: 1px solid rgba(251,191,36,0.2); }
-    .quiz-q p { color: #fde68a; font-weight: 700; font-size: 0.98rem; margin-bottom: 10px; }
-    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    .opt-btn {
-      padding: 12px 15px; border-radius: 12px; text-align: left; font-size: 0.88rem; cursor: pointer;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(253,164,175,0.25); color: #f1f5f9; transition: all 0.2s;
+    .kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; display: block; }
+    h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 2.7rem); margin-bottom: 10px; }
+    h2 { font-size: 1.55rem; margin-bottom: 14px; }
+    p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Hero / Intro */
+    .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+    .avatar {
+      width: 155px; height: 195px; border-radius: 18px; object-fit: cover; object-position: top;
+      border: 1px solid var(--border); flex-shrink: 0;
     }
-    .opt-btn:hover, .opt-btn.active { background: linear-gradient(90deg, rgba(245,158,11,0.28), rgba(244,63,94,0.32)); border-color: #fbbf24; color: #fef08a; font-weight: 600; }
-    .flirt-result {
-      display: none; margin-top: 22px; padding: 26px; border-radius: 22px; text-align: center;
-      background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.24));
-      border: 1.5px solid #fde68a; box-shadow: 0 18px 45px rgba(244,63,94,0.3);
+    .hero-text { flex: 1; min-width: 240px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .fact-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
     }
-    .letter-box { text-align: center; padding: 28px; border-radius: 22px; background: radial-gradient(circle at center, rgba(244,63,94,0.14), rgba(6,2,5,0.68)); border: 1px dashed rgba(251,191,36,0.48); }
-    .btn-seal { padding: 14px 30px; border-radius: 999px; border: 1px solid #fbbf24; background: linear-gradient(90deg, rgba(245,158,11,0.25), rgba(244,63,94,0.25)); color: #fef08a; font-weight: 700; cursor: pointer; }
-    .letter-content { display: none; margin-top: 20px; text-align: left; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.32rem; color: #fff1f2; line-height: 1.8; padding: 20px; background: rgba(255,255,255,0.04); border-radius: 16px; }
-    .finale { text-align: center; background: radial-gradient(circle at top, rgba(245,158,11,0.24), rgba(159,18,57,0.28) 60%, rgba(6,2,5,0.88)); border: 1.5px solid rgba(251,191,36,0.65); border-radius: 32px; padding: 48px 26px; box-shadow: 0 32px 75px rgba(244,63,94,0.32); }
-    .finale h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.2rem); color: #fffbeb; margin-bottom: 14px; }
-    .btn-yes { padding: 18px 40px; border-radius: 18px; border: none; cursor: pointer; background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #f43f5e 100%); color: #060205; font-weight: 800; font-size: 1.15rem; box-shadow: 0 14px 36px rgba(245,158,11,0.45); }
-    footer { text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; }
+
+    /* Photo Grid */
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 14px; }
+    .photo-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); }
+    .photo-item img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .photo-item span { display: block; padding: 10px 12px; font-size: 0.84rem; color: var(--muted); }
+
+    /* Wavelength Quiz */
+    .q-block { margin-bottom: 18px; }
+    .q-title { font-weight: 600; color: var(--ink); font-size: 0.95rem; margin-bottom: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt {
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+    }
+    .opt:hover, .opt.selected { background: var(--accent-soft); border-color: var(--accent); color: #78350f; font-weight: 600; }
+    .result-box {
+      display: none; margin-top: 18px; padding: 20px; border-radius: 16px;
+      background: #fffbeb; border: 1px solid #fde68a;
+    }
+
+    /* Single Primary CTA */
+    .cta-card { text-align: center; background: linear-gradient(180deg, #ffffff 0%, #fdf8ee 100%); }
+    .btn-primary {
+      display: inline-block; margin-top: 16px; padding: 14px 28px; border-radius: 14px;
+      background: var(--ink); color: #ffffff; font-weight: 600; font-size: 0.96rem;
+      text-decoration: none; border: none; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary {
+      margin-top: 10px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--accent);
+      background: #ffffff; color: #78350f; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    footer { text-align: center; font-size: 0.8rem; color: #9c9288; margin-top: 8px; }
   </style>
-</head><body>
-  <canvas id="bokehCanvas"></canvas>
-  <div class="container">
-    <header>
-      <div class="monogram">RSR</div>
-      <span class="crown-pill">✨ Ravula Sai Deekshith Reddy • Executive &amp; Charm Edition ✨</span>
-      <h1>Sharp Mind. Fit Soul. Effortless Charm.</h1>
-      <p class="subtitle">AI Infrastructure Engineer &amp; Cloud Architect—mastering strategy on the chessboard, speed at the table tennis table, and devotion in every heartbeat.</p>
-    </header>
-
-    <section class="card profile-wrap">
-      <div class="portrait-ring"><img src="my_pic.jpeg" alt="Ravula Sai Deekshith Reddy" /></div>
-      <div class="profile-info">
-        <span class="section-kicker">Chapter I • Identity &amp; Presence</span>
-        <h2 class="profile-name">Ravula Sai Deekshith Reddy</h2>
-        <div class="profile-tagline">AI Infrastructure Engineer • Strategist • Golden Boy</div>
-        <p class="profile-bio">Known for calm leadership, sharp technical mastery, and genuine warmth, <strong>Ravula Sai Deekshith Reddy</strong> builds global cloud &amp; AI platforms by day—and lives a disciplined, vibrant lifestyle centered around fitness, competitive rallies, and meaningful romance.</p>
-        <div class="stat-grid">
-          <div class="stat-chip"><span>Profession</span><strong>AI Infra Engineer</strong></div>
-          <div class="stat-chip"><span>Height</span><strong>177 cm</strong></div>
-          <div class="stat-chip"><span>Weight</span><strong>70 kg</strong></div>
-          <div class="stat-chip"><span>Complexion</span><strong>Fair</strong></div>
+</head>
+<body>
+  <main class="wrap">
+    <!-- 1. WARM INTRO & REAL-LIFE FACTS -->
+    <section class="card hero">
+      <img src="my_pic.jpeg" alt="Ravula Sai Deekshith Reddy" class="avatar" />
+      <div class="hero-text">
+        <span class="kicker">Hello, I'm</span>
+        <h1>Ravula Sai Deekshith Reddy</h1>
+        <p>
+          I work as an <strong>AI Infrastructure Engineer</strong>—building cloud systems by day and keeping life simple, active, and grounded outside of work.
+        </p>
+        <div class="facts">
+          <span class="fact-pill">📍 Hyderabad</span>
+          <span class="fact-pill">🏓 Table Tennis</span>
+          <span class="fact-pill">♟️ Chess</span>
+          <span class="fact-pill">🥗 Fitness &amp; Clean Eating</span>
+          <span class="fact-pill">📏 177 cm • 70 kg</span>
         </div>
       </div>
     </section>
 
+    <!-- 2. WHAT I VALUE IN A PARTNERSHIP -->
     <section class="card">
-      <span class="section-kicker">Chapter II • Passions &amp; Disciplined Lifestyle</span>
-      <h2 class="section-title">Beyond the Cloud: What Drives Him</h2>
-      <div class="grid-3">
-        <div class="pillar"><span class="pillar-icon">🏓</span><h3>Table Tennis Reflexes</h3><p>Fast footwork, razor-sharp spin, and playful competitive energy—always ready for a friendly match (and happy to let you win a point or two 😉).</p></div>
-        <div class="pillar"><span class="pillar-icon">♟️</span><h3>Chess Grandmaster Mindset</h3><p>Always thinking three moves ahead with patience, calm composure, and strategic brilliance—except when your smile completely checkmates him.</p></div>
-        <div class="pillar"><span class="pillar-icon">🥗</span><h3>Health-Conscious Living</h3><p>Dedicated to clean nutrition, lean fitness (70 kg athletic discipline), and high-energy living—the kind of partner who motivates and takes care of you.</p></div>
-      </div>
-    </section>
-
-    <section class="card" style="background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(159,18,57,0.16));border:1px solid rgba(251,191,36,0.38);">
-      <span class="section-kicker">Chapter III • My Heart's Intention</span>
-      <h2 class="section-title">The Partner I Am Looking For</h2>
-      <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;color:#fff1f2;line-height:1.75;margin-bottom:20px;">
-        “In a world full of temporary moments, I am looking for something timeless—a <strong>loyal, honest, caring, and deeply understanding</strong> woman who believes in growing together through every season of life. Someone who values genuine trust over noise, warmth over perfection, and a lifelong partnership built on respect, laughter, and standing by each other forever.”
+      <span class="kicker">How I See Life &amp; Partnership</span>
+      <h2>Simple things that matter most to me</h2>
+      <p style="margin-bottom:12px;">
+        Outside of work, I enjoy fast rallies at the table tennis table, quiet games of chess, staying healthy, and late-evening drives with good music.
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
-        <div class="stat-chip"><span>01 • Loyalty</span><strong>Unwavering &amp; True</strong></div>
-        <div class="stat-chip"><span>02 • Honesty</span><strong>Pure Transparency</strong></div>
-        <div class="stat-chip"><span>03 • Caring Heart</span><strong>Warmth &amp; Kindness</strong></div>
-        <div class="stat-chip"><span>04 • Forever</span><strong>Lifelong Soulmate</strong></div>
-      </div>
+      <p>
+        In a partner, I value <strong>honesty, loyalty, kindness, and genuine understanding</strong>—someone who feels like a best friend first, where conversations flow easily and we grow together without pretense.
+      </p>
     </section>
+
+    <!-- 3. NATURAL, WARM SNAPSHOTS -->
     <section class="card">
-      <span class="section-kicker">Chapter IV • Through Golden Boy's Lens</span>
-      <h2 class="section-title">Moments, Journeys &amp; Quiet Luxury</h2>
-      <p style="color:#cbd5e1;font-size:0.95rem;margin-bottom:20px;">Every frame captures a piece of the world Ravula Sai Deekshith Reddy loves—from midnight drives and golden city lights to open roads and serene waters waiting to be shared with you.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;">
-        <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(251,191,36,0.35);background:rgba(6,2,5,0.75);">
-          <img src="car.jpeg" alt="Midnight Drives" style="width:100%;height:210px;object-fit:cover;display:block;" />
-          <div style="padding:16px;"><div style="font-size:0.7rem;letter-spacing:1.8px;color:#fbbf24;font-weight:800;">01 • THE DRIVE</div><h3 style="color:#fef08a;font-size:1.05rem;margin:4px 0 6px;">Passenger Seat Reserved</h3><p style="color:#cbd5e1;font-size:0.86rem;">Late-night playlists, effortless conversations, and the passenger seat saved exclusively for you.</p></div>
+      <span class="kicker">Everyday Moments</span>
+      <h2>A few snapshots from my world</h2>
+      <div class="photos">
+        <div class="photo-item">
+          <img src="car.jpeg" alt="Evening drive" />
+          <span>Evening drives &amp; good playlists</span>
         </div>
-        <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(251,191,36,0.35);background:rgba(6,2,5,0.75);">
-          <img src="light.jpeg" alt="Golden Lights" style="width:100%;height:210px;object-fit:cover;display:block;" />
-          <div style="padding:16px;"><div style="font-size:0.7rem;letter-spacing:1.8px;color:#fda4af;font-weight:800;">02 • THE GLOW</div><h3 style="color:#fef08a;font-size:1.05rem;margin:4px 0 6px;">Chasing Golden Hour</h3><p style="color:#cbd5e1;font-size:0.86rem;">No matter how bright the city lights shine, nothing outshines the warmth you bring into a room.</p></div>
+        <div class="photo-item">
+          <img src="light.jpeg" alt="Warm city lights" />
+          <span>Quiet evenings &amp; warm lights</span>
         </div>
-        <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(251,191,36,0.35);background:rgba(6,2,5,0.75);">
-          <img src="road.jpeg" alt="Endless Horizons" style="width:100%;height:210px;object-fit:cover;display:block;" />
-          <div style="padding:16px;"><div style="font-size:0.7rem;letter-spacing:1.8px;color:#fbbf24;font-weight:800;">03 • THE JOURNEY</div><h3 style="color:#fef08a;font-size:1.05rem;margin:4px 0 6px;">Every Road Leads to Us</h3><p style="color:#cbd5e1;font-size:0.86rem;">Built for spontaneous escapes, scenic horizons, and walking every mile side by side.</p></div>
-        </div>
-        <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(251,191,36,0.35);background:rgba(6,2,5,0.75);">
-          <img src="water.jpeg" alt="Still Waters" style="width:100%;height:210px;object-fit:cover;display:block;" />
-          <div style="padding:16px;"><div style="font-size:0.7rem;letter-spacing:1.8px;color:#fda4af;font-weight:800;">04 • THE CALM</div><h3 style="color:#fef08a;font-size:1.05rem;margin:4px 0 6px;">Still Waters, Deep Heart</h3><p style="color:#cbd5e1;font-size:0.86rem;">Peaceful moments by the water, quiet laughter, and a love as steady and deep as the ocean.</p></div>
+        <div class="photo-item">
+          <img src="water.jpeg" alt="Calm water" />
+          <span>Slowing down by the water</span>
         </div>
       </div>
     </section>
 
-        <section class="card">
-      <span class="section-kicker">Chapter V • Interactive Chemistry Test ✨</span>
-      <h2 class="section-title">How High Is Your Spark With Golden Boy?</h2>
-      <p style="color:#cbd5e1;font-size:0.95rem;margin-bottom:20px;">Answer these 6 playful questions to unlock your personalized romance &amp; compatibility verdict with Ravula Sai Deekshith Reddy:</p>
-
-      <div class="quiz-q"><p>1. What would our ideal first date look like?</p>
-        <div class="opt-grid" id="q1">
-          <button class="opt-btn" onclick="pick(this,'q1','Cozy Artisan Coffee & a playful Chess match ♟️')">☕ Cozy Coffee &amp; Chess Match</button>
-          <button class="opt-btn" onclick="pick(this,'q1','Table Tennis rally followed by fresh smoothies 🏓')">🏓 Table Tennis Rally &amp; Smoothies</button>
-          <button class="opt-btn" onclick="pick(this,'q1','Candlelight Rooftop Dinner under the stars 🥂')">🥂 Candlelight Rooftop Dinner</button>
-        </div>
-      </div>
-
-      <div class="quiz-q"><p>2. Which side of Golden Boy steals your heart first?</p>
-        <div class="opt-grid" id="q2">
-          <button class="opt-btn" onclick="pick(this,'q2','His sharp AI Architect & Chess grandmaster brain 🧠')">🧠 His Sharp AI &amp; Chess Brain</button>
-          <button class="opt-btn" onclick="pick(this,'q2','His 177 cm fit, disciplined & health-conscious vibe 💪')">💪 His Fit &amp; Health-Conscious Vibe</button>
-          <button class="opt-btn" onclick="pick(this,'q2','His loyal, protective & deeply caring heart ❤️')">❤️ His Loyal &amp; Romantic Heart</button>
-        </div>
-      </div>
-
-      <div class="quiz-q"><p>3. You're in the passenger seat on a midnight drive—what's the vibe?</p>
-        <div class="opt-grid" id="q3">
-          <button class="opt-btn" onclick="pick(this,'q3','Windows down, favorite romantic songs & endless talks 🎶')">🎶 Favorite Songs &amp; Deep Talks</button>
-          <button class="opt-btn" onclick="pick(this,'q3','City lights, stargazing & spontaneous gelato stop 🍦')">🍦 City Lights &amp; Gelato Stop</button>
-          <button class="opt-btn" onclick="pick(this,'q3','Holding hands while planning our next dream trip ✈️')">✈️ Holding Hands &amp; Dreaming Big</button>
-        </div>
-      </div>
-
-      <div class="quiz-q"><p>4. If he challenges you to Chess or Table Tennis, what's the bet?</p>
-        <div class="opt-grid" id="q4">
-          <button class="opt-btn" onclick="pick(this,'q4','Winner picks our next vacation destination ✈️')">✈️ Winner Picks Our Next Trip</button>
-          <button class="opt-btn" onclick="pick(this,'q4','Loser cooks a healthy gourmet dinner together 🍝')">🍝 Loser Cooks Healthy Dinner</button>
-          <button class="opt-btn" onclick="pick(this,'q4','Winner gets an unlimited wish granted ✨')">✨ Winner Gets One Wish Granted</button>
-        </div>
-      </div>
-
-      <div class="quiz-q"><p>5. What matters most to you in a lifelong relationship?</p>
-        <div class="opt-grid" id="q5">
-          <button class="opt-btn" onclick="pick(this,'q5','Unwavering loyalty & 100% honesty 🤝')">🤝 Unwavering Loyalty &amp; Honesty</button>
-          <button class="opt-btn" onclick="pick(this,'q5','Being best friends who laugh every single day 😂')">😂 Best Friends Who Laugh Daily</button>
-          <button class="opt-btn" onclick="pick(this,'q5','Mutual understanding, respect & growing together 🌱')">🌱 Deep Understanding &amp; Growth</button>
-        </div>
-      </div>
-
-      <div class="quiz-q"><p>6. How ready are you to let Ravula Sai Deekshith Reddy spoil you with care?</p>
-        <div class="opt-grid" id="q6">
-          <button class="opt-btn" onclick="pick(this,'q6','100% ready—where do I sign? 💍')">💍 100% Ready—Where Do I Sign?</button>
-          <button class="opt-btn" onclick="pick(this,'q6','Already smiling while reading this page 😊')">😊 Already Smiling Reading This</button>
-          <button class="opt-btn" onclick="pick(this,'q6','Let’s start with coffee & see the magic ✨')">✨ Let's Start With Coffee &amp; Magic</button>
-        </div>
-      </div>
-
-      <button class="btn-yes" style="width:100%;" onclick="revealChemistry()">Reveal Our 6-Dimension Chemistry Verdict 💘</button>
-      <div id="flirtBox" class="flirt-result"></div>
-    </section>
+    <!-- 4. LOW-PRESSURE WAVELENGTH QUIZ -->
     <section class="card">
-      <span class="section-kicker">Chapter VI • Interactive Date Concierge</span>
-      <h2 class="section-title">Golden Boy's Date Night Roulette &amp; VIP Passes</h2>
-      <div style="text-align:center;padding:24px;border-radius:20px;background:rgba(6,2,5,0.65);border:1px solid rgba(251,191,36,0.35);margin-bottom:20px;">
-        <div id="rouletteDisplay" style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fef08a;font-weight:700;min-height:46px;margin-bottom:14px;">✨ Tap to Reveal Our Mystery Date ✨</div>
-        <button class="btn-seal" onclick="spinDate()">🎲 Spin Our Dream Date</button>
-      </div>
-      <div class="grid-3">
-        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '🏓 VIP Table Tennis Rematch (You Pick the Rules!)')"><span class="pillar-icon">🎟️</span><h3>Pass #01: Court Advantage</h3><p>Tap to claim a Table Tennis showdown where Golden Boy plays left-handed just for you.</p></div>
-        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '♟️ Grandmaster Dinner Pass')"><span class="pillar-icon">👑</span><h3>Pass #02: Queen's Gambit</h3><p>Tap to claim a candlelit healthy gourmet dinner—win or lose on the chessboard.</p></div>
-        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '✈️ Spontaneous Weekend Escape')"><span class="pillar-icon">✨</span><h3>Pass #03: Sunset Getaway</h3><p>Tap to unlock a scenic weekend escape planned 100% by Ravula Sai Deekshith Reddy.</p></div>
-      </div>
-    </section>
+      <span class="kicker">Just For Fun</span>
+      <h2>Are we on the same wavelength?</h2>
+      <p style="margin-bottom:18px;">Tap what feels most like you—no right answers, just seeing how our vibes match.</p>
 
-    <section class="card">
-      <span class="section-kicker">Chapter VII • Private Note For Your Eyes Only</span>
-      <h2 class="section-title">A Letter Written in Starlight</h2>
-      <div class="letter-box">
-        <button id="sealBtn" class="btn-seal" onclick="document.getElementById('sealBtn').style.display='none';document.getElementById('letterBody').style.display='block';">💌 Tap to Break the Golden Seal</button>
-        <div id="letterBody" class="letter-content">
-          “I spend my life designing resilient systems and thinking moves ahead on the chessboard—yet the best move I could ever make is choosing you every single day. With you, every rally is effortless, every quiet evening feels like magic, and every tomorrow looks brighter.”
-          <br /><br /><strong style="color:#fde68a;">— Forever Yours, Ravula Sai Deekshith Reddy (Golden Boy)</strong>
+      <div class="q-block">
+        <div class="q-title">1. Ideal way to spend a relaxed evening?</div>
+        <div class="opts" id="q1">
+          <button class="opt" onclick="choose(this,'q1','Coffee & an easy, unhurried conversation')">☕ Coffee &amp; good conversation</button>
+          <button class="opt" onclick="choose(this,'q1','A friendly Table Tennis or Chess match')">🏓 Friendly Table Tennis / Chess</button>
+          <button class="opt" onclick="choose(this,'q1','A long drive with music & street food/gelato')">🌙 Long drive &amp; gelato</button>
         </div>
       </div>
+
+      <div class="q-block">
+        <div class="q-title">2. What makes you feel most comfortable around someone?</div>
+        <div class="opts" id="q2">
+          <button class="opt" onclick="choose(this,'q2','Honesty & zero drama')">🤝 Honesty &amp; zero drama</button>
+          <button class="opt" onclick="choose(this,'q2','Someone who genuinely listens & understands')">🌿 Feeling heard &amp; understood</button>
+          <button class="opt" onclick="choose(this,'q2','Shared humor & effortless laughs')">😊 Effortless laughs</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">3. Weekend energy?</div>
+        <div class="opts" id="q3">
+          <button class="opt" onclick="choose(this,'q3','Morning workout/walk + slow brunch')">☀️ Active morning + slow brunch</button>
+          <button class="opt" onclick="choose(this,'q3','Exploring a new cafe or scenic spot')">🗺️ Exploring a new spot</button>
+          <button class="opt" onclick="choose(this,'q3','Cozy movie night & home-cooked food')">🎬 Cozy night in</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="showWavelength()">See Our Wavelength ✨</button>
+
+      <div id="waveResult" class="result-box">
+        <h3 style="font-family:'Fraunces',serif;font-size:1.25rem;color:#78350f;margin-bottom:6px;">Definitely on the same wavelength ✨</h3>
+        <p id="waveSummary" style="color:#451a03;font-size:0.92rem;margin-bottom:10px;"></p>
+        <button class="btn-secondary" onclick="copyShare()">📋 Copy Result to Share (or Screenshot!)</button>
+        <div id="copyStatus" style="font-size:0.8rem;color:#b45309;margin-top:6px;"></div>
+      </div>
     </section>
 
-    <section class="finale">
-      <span class="section-kicker" style="color:#fde68a;">Chapter VIII • The Final Deployment</span>
-      <h2>Will You Marry Ravula Sai Deekshith Reddy?</h2>
-      <p style="font-size:1.1rem;color:#f1f5f9;max-width:560px;margin:0 auto 28px;">Checkmate to single life—zero failovers, pure love, and a lifetime of adventures together.</p>
-      <button class="btn-yes" onclick="celebrate()">YES, A Thousand Times! 💍</button>
-      <div id="yesOut" style="display:none;margin-top:22px;font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fef08a;font-weight:700;">💍✨ Checkmate! She Said YES to Ravula Sai Deekshith Reddy! ✨💍</div>
+    <!-- 5. SINGLE LOW-PRESSURE CTA -->
+    <section class="card cta-card">
+      <span class="kicker">No Pressure</span>
+      <h2>Say hi — coffee or a walk?</h2>
+      <p style="max-width:480px;margin:0 auto;">
+        If this felt warm and genuine to you, I'd love to get to know you over a simple coffee or an evening walk—whenever you feel comfortable.
+      </p>
+      <a class="btn-primary" href="mailto:rsaideekshith@https://gmail.com">Say Hi 👋</a>
     </section>
 
-    <footer>Ravula Sai Deekshith Reddy • AI Infrastructure Engineer • Table Tennis &amp; Chess Enthusiast</footer>
-  </div>
+    <footer>Ravula Sai Deekshith Reddy • Unlisted Personal Page</footer>
+  </main>
 
   <script>
-    const c = document.getElementById("bokehCanvas"), ctx = c.getContext("2d");
-    let pts = [];
-    function rs() { c.width = window.innerWidth; c.height = window.innerHeight; }
-    window.addEventListener("resize", rs); rs();
-    for (let i = 0; i < 42; i++) pts.push({ x: Math.random()*c.width, y: Math.random()*c.height, r: 1.5+Math.random()*3, vy: -0.22-Math.random()*0.4, a: 0.2+Math.random()*0.5, g: Math.random()>0.35 });
-    function loop() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (const p of pts) {
-        p.y += p.vy; if (p.y < -10) { p.y = c.height + 10; p.x = Math.random()*c.width; }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = p.g ? `rgba(253,224,71,${p.a})` : `rgba(253,164,175,${p.a})`; ctx.fill();
-      }
-      requestAnimationFrame(loop);
-    }
-    loop();
-    const picks = {
-      q1: "Candlelight Rooftop Dinner under the stars 🥂",
-      q2: "His loyal, protective & deeply caring heart ❤️",
-      q3: "Favorite Songs & Deep Talks 🎶",
-      q4: "Winner picks our next vacation destination ✈️",
-      q5: "Unwavering loyalty & 100% honesty 🤝",
-      q6: "100% ready—where do I sign? 💍"
+    const ans = {
+      q1: "Coffee & an easy, unhurried conversation",
+      q2: "Feeling heard & understood",
+      q3: "Active morning + slow brunch"
     };
-    function pick(btn, group, val) {
-      document.querySelectorAll("#" + group + " .opt-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); picks[group] = val;
+    function choose(btn, group, text) {
+      document.querySelectorAll("#" + group + " .opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      ans[group] = text;
     }
-    function revealChemistry() {
-      celebrate(false);
-      const box = document.getElementById("flirtBox"); box.style.display = "block";
-      box.innerHTML = `
-        <div style="font-size:0.78rem;letter-spacing:2.2px;color:#fde68a;text-transform:uppercase;font-weight:800;">Official 6-Dimension Compatibility Report</div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:#fffbeb;margin:6px 0;">99.99% Soulmate Match — Instant Checkmate! 💘</h3>
-        <p style="color:#ffe4e6;font-size:0.95rem;max-width:640px;margin:0 auto 14px;line-height:1.7;">
-          You chose <strong>${picks.q1}</strong>, fell for <strong>${picks.q2}</strong>, vibed with <strong>${picks.q3}</strong>, and value <strong>${picks.q5}</strong>. Verdict: Ravula Sai Deekshith Reddy officially has zero defenses left against your charm—and your bet (<strong>${picks.q4}</strong>) is already locked in!
-        </p>
-        <div style="display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(6,2,5,0.65);border:1px solid #fde68a;color:#fde68a;font-size:0.84rem;font-weight:700;">
-          📸 Screenshot this verdict &amp; send it to Golden Boy!
-        </div>`;
+    function showWavelength() {
+      const box = document.getElementById("waveResult");
+      box.style.display = "block";
+      document.getElementById("waveSummary").innerText =
+        "Your vibe: " + ans.q1 + " • " + ans.q2 + " • " + ans.q3 + ". Looks like we'd get along effortlessly.";
     }
-    const dates = ["🥂 Sunset Rooftop Lounge & Stargazing with Golden Boy", "♟️ Cozy Artisan Coffee & Chess Match (Winner Picks Dessert!)", "🏓 Friendly Table Tennis Rally + Fresh Smoothie Bar", "🌙 Midnight Long Drive, Favorite Music & Gelato", "🕯️ Private Candlelight Dinner & Deep Conversations"];
-    function spinDate() {
-      const el = document.getElementById("rouletteDisplay"); let count = 0;
-      const timer = setInterval(() => {
-        el.innerText = dates[Math.floor(Math.random() * dates.length)]; count++;
-        if (count > 12) { clearInterval(timer); celebrate(false); el.innerHTML = el.innerText + '<div style="font-family:Plus Jakarta Sans,sans-serif;font-size:0.82rem;color:#fda4af;margin-top:8px;">📸 Screenshot this &amp; send to Golden Boy to lock it in!</div>'; }
-      }, 90);
-    }
-    function claimPass(card, title) {
-      celebrate(false); card.style.borderColor = "#fde68a"; card.style.background = "linear-gradient(135deg, rgba(245,158,11,0.22), rgba(244,63,94,0.25))";
-      card.innerHTML = '<span class="pillar-icon">✅</span><h3 style="color:#fef08a;">Unlocked!</h3><p style="color:#fff1f2;">' + title + '<br/><strong style="color:#fde68a;">Valid Forever with Golden Boy</strong></p>';
-    }
-    function celebrate(showBanner = true) {
-      if (showBanner) document.getElementById("yesOut").style.display = "block";
-      const icons = ["💍", "❤️", "✨", "♟️", "🏓", "🥂"];
-      for (let i = 0; i < 85; i++) {
-        const el = document.createElement("div"); el.innerText = icons[Math.floor(Math.random()*icons.length)];
-        el.style.cssText = `position:fixed;top:-30px;font-size:${20+Math.random()*16}px;pointer-events:none;z-index:99;left:${Math.random()*100}vw;transition:transform ${2.8+Math.random()*2.5}s ease-out,opacity 4.5s;`;
-        document.body.appendChild(el);
-        requestAnimationFrame(() => { el.style.transform = `translateY(112vh) rotate(${360+Math.random()*360}deg)`; el.style.opacity = "0"; });
-        setTimeout(() => el.remove(), 5200);
-      }
+    function copyShare() {
+      const text = "Hey Sai! Took your wavelength quiz: " + ans.q1 + " + " + ans.q2 + " + " + ans.q3 + " ✨";
+      navigator.clipboard.writeText(text);
+      document.getElementById("copyStatus").innerText = "Copied! Paste it in chat or screenshot this card.";
     }
   </script>
 </body>
