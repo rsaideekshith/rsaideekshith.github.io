@@ -10,91 +10,176 @@
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --ink: #26221e;
-      --muted: #685f57;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --border: #ebe3d7;
+      --bg-dark: #090608;
+      --gold-1: #fef3c7;
+      --gold-2: #f59e0b;
+      --rose-glow: rgba(159, 18, 57, 0.34);
+      --amber-glow: rgba(180, 83, 9, 0.26);
+      --card-bg: rgba(255, 250, 245, 0.045);
+      --card-border: rgba(251, 191, 36, 0.24);
+      --text-main: #faf5ef;
+      --text-muted: #d6ccc2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Inter", -apple-system, sans-serif;
-      background-color: var(--bg); color: var(--ink);
-      line-height: 1.7; padding: 36px 16px 72px;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.72;
+      overflow-x: hidden;
+      padding: 44px 16px 80px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 28px;
-      box-shadow: 0 10px 30px rgba(38, 34, 30, 0.04);
-    }
-    .kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; display: block; }
-    h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--ink); line-height: 1.2; }
-    h1 { font-size: clamp(2rem, 5vw, 2.7rem); margin-bottom: 10px; }
-    h2 { font-size: 1.55rem; margin-bottom: 14px; }
-    p { color: var(--muted); font-size: 0.98rem; }
 
-    /* Hero / Intro */
-    .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-    .avatar {
-      width: 155px; height: 195px; border-radius: 18px; object-fit: cover; object-position: top;
-      border: 1px solid var(--border); flex-shrink: 0;
+    /* Animated Luxury Silk Aurora Background */
+    .aurora {
+      position: fixed; inset: -25%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, var(--rose-glow) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, var(--amber-glow) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(120, 53, 15, 0.32) 0%, transparent 50%);
+      filter: blur(35px);
+      animation: auroraDrift 16s ease-in-out infinite alternate;
     }
-    .hero-text { flex: 1; min-width: 240px; }
+    @keyframes auroraDrift {
+      0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+      100% { transform: scale(1.08) translate(-2%, 2%) rotate(3deg); }
+    }
+    #dustCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 30px;
+    }
+
+    /* Glassmorphic Luxury Cards with Smooth Reveal */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 26px; padding: 32px;
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 158, 11, 0.12);
+    }
+
+    .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.4px;
+      text-transform: uppercase; color: #fda4af; margin-bottom: 6px; display: block;
+    }
+    h1, h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700; line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.1rem); margin-bottom: 10px;
+      background: linear-gradient(120deg, #fffbeb 0%, #fde68a 45%, #fecdd3 95%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h2 { font-size: 1.85rem; color: #fef3c7; margin-bottom: 14px; }
+    p { color: var(--text-muted); font-size: 0.98rem; }
+    /* Hero Portrait Halo */
+    .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+    .avatar-ring {
+      width: 175px; height: 220px; border-radius: 22px; padding: 3px;
+      background: linear-gradient(135deg, #fde68a, #f43f5e, #d97706);
+      box-shadow: 0 18px 42px rgba(244, 63, 94, 0.28);
+      flex-shrink: 0; margin: 0 auto;
+      transition: transform 0.4s ease;
+    }
+    .avatar-ring:hover { transform: scale(1.03); }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 19px; display: block; }
+    .hero-text { flex: 1; min-width: 250px; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .fact-pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
-      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(251, 191, 36, 0.26); color: #fef3c7;
     }
 
-    /* Photo Grid */
-    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 14px; }
-    .photo-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); }
-    .photo-item img { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .photo-item span { display: block; padding: 10px 12px; font-size: 0.84rem; color: var(--muted); }
+    /* Warm Natural Photo Grid */
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+    .photo-item {
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.25); background: rgba(9, 6, 8, 0.65);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .photo-item:hover { transform: translateY(-5px); border-color: rgba(251, 191, 36, 0.55); }
+    .photo-item img { width: 100%; height: 195px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .photo-item:hover img { transform: scale(1.06); }
+    .photo-item span { display: block; padding: 12px 14px; font-size: 0.85rem; color: #e7e5e4; }
 
     /* Wavelength Quiz */
-    .q-block { margin-bottom: 18px; }
-    .q-title { font-weight: 600; color: var(--ink); font-size: 0.95rem; margin-bottom: 8px; }
+    .q-block {
+      margin-bottom: 18px; padding: 18px; border-radius: 18px;
+      background: rgba(9, 6, 8, 0.52); border: 1px solid rgba(251, 191, 36, 0.16);
+    }
+    .q-title { font-weight: 600; color: #fde68a; font-size: 0.96rem; margin-bottom: 10px; }
     .opts { display: flex; flex-wrap: wrap; gap: 8px; }
     .opt {
-      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--ink); font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+      padding: 9px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04); color: #f5f5f4; font-size: 0.88rem; cursor: pointer;
+      transition: all 0.25s ease;
     }
-    .opt:hover, .opt.selected { background: var(--accent-soft); border-color: var(--accent); color: #78350f; font-weight: 600; }
+    .opt:hover, .opt.selected {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(244, 63, 94, 0.28));
+      border-color: #fbbf24; color: #fef3c7; font-weight: 600; transform: translateY(-1px);
+    }
     .result-box {
-      display: none; margin-top: 18px; padding: 20px; border-radius: 16px;
-      background: #fffbeb; border: 1px solid #fde68a;
+      display: none; margin-top: 20px; padding: 22px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(159, 18, 57, 0.22));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      animation: fadeScale 0.45s ease;
     }
+    @keyframes fadeScale { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 
-    /* Single Primary CTA */
-    .cta-card { text-align: center; background: linear-gradient(180deg, #ffffff 0%, #fdf8ee 100%); }
+    /* Shimmering Primary CTA */
+    .cta-card {
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.16), rgba(159, 18, 57, 0.18) 65%, rgba(9, 6, 8, 0.75));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+    }
     .btn-primary {
-      display: inline-block; margin-top: 16px; padding: 14px 28px; border-radius: 14px;
-      background: var(--ink); color: #ffffff; font-weight: 600; font-size: 0.96rem;
-      text-decoration: none; border: none; cursor: pointer; transition: opacity 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 18px; padding: 15px 32px; border-radius: 15px;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #fb7185 100%);
+      color: #090608; font-weight: 700; font-size: 0.98rem;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .btn-primary:hover { opacity: 0.88; }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 40px rgba(245, 158, 11, 0.48); }
     .btn-secondary {
-      margin-top: 10px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--accent);
-      background: #ffffff; color: #78350f; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      margin-top: 10px; padding: 10px 18px; border-radius: 11px;
+      border: 1px solid rgba(251, 191, 36, 0.5); background: rgba(9, 6, 8, 0.65);
+      color: #fde68a; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
     }
-    footer { text-align: center; font-size: 0.8rem; color: #9c9288; margin-top: 8px; }
+    .btn-secondary:hover { background: rgba(251, 191, 36, 0.18); }
+    footer { text-align: center; font-size: 0.8rem; color: #a8a29e; margin-top: 8px; }
   </style>
 </head>
 <body>
+  <div class="aurora"></div>
+  <canvas id="dustCanvas"></canvas>
+
   <main class="wrap">
-    <!-- 1. WARM INTRO & REAL-LIFE FACTS -->
-    <section class="card hero">
-      <img src="my_pic.jpeg" alt="Ravula Sai Deekshith Reddy" class="avatar" />
+    <!-- 1. WARM LUXURY INTRO & REAL-LIFE FACTS -->
+    <section class="card hero visible">
+      <div class="avatar-ring">
+        <img src="my_pic.jpeg" alt="Ravula Sai Deekshith Reddy" />
+      </div>
       <div class="hero-text">
         <span class="kicker">Hello, I'm</span>
         <h1>Ravula Sai Deekshith Reddy</h1>
         <p>
-          I work as an <strong>AI Infrastructure Engineer</strong>—building cloud systems by day and keeping life simple, active, and grounded outside of work.
+          I work as an <strong>AI Infrastructure Engineer</strong>—designing cloud systems by day and keeping life grounded, active, and genuine outside of work.
         </p>
         <div class="facts">
           <span class="fact-pill">📍 Hyderabad</span>
@@ -117,7 +202,6 @@
         In a partner, I value <strong>honesty, loyalty, kindness, and genuine understanding</strong>—someone who feels like a best friend first, where conversations flow easily and we grow together without pretense.
       </p>
     </section>
-
     <!-- 3. NATURAL, WARM SNAPSHOTS -->
     <section class="card">
       <span class="kicker">Everyday Moments</span>
@@ -149,7 +233,7 @@
         <div class="opts" id="q1">
           <button class="opt" onclick="choose(this,'q1','Coffee & an easy, unhurried conversation')">☕ Coffee &amp; good conversation</button>
           <button class="opt" onclick="choose(this,'q1','A friendly Table Tennis or Chess match')">🏓 Friendly Table Tennis / Chess</button>
-          <button class="opt" onclick="choose(this,'q1','A long drive with music & street food/gelato')">🌙 Long drive &amp; gelato</button>
+          <button class="opt" onclick="choose(this,'q1','A long drive with music & gelato')">🌙 Long drive &amp; gelato</button>
         </div>
       </div>
 
@@ -174,27 +258,67 @@
       <button class="btn-primary" onclick="showWavelength()">See Our Wavelength ✨</button>
 
       <div id="waveResult" class="result-box">
-        <h3 style="font-family:'Fraunces',serif;font-size:1.25rem;color:#78350f;margin-bottom:6px;">Definitely on the same wavelength ✨</h3>
-        <p id="waveSummary" style="color:#451a03;font-size:0.92rem;margin-bottom:10px;"></p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:#fef3c7;margin-bottom:6px;">Definitely on the same wavelength ✨</h3>
+        <p id="waveSummary" style="color:#f5f5f4;font-size:0.94rem;margin-bottom:12px;"></p>
         <button class="btn-secondary" onclick="copyShare()">📋 Copy Result to Share (or Screenshot!)</button>
-        <div id="copyStatus" style="font-size:0.8rem;color:#b45309;margin-top:6px;"></div>
+        <div id="copyStatus" style="font-size:0.82rem;color:#fde68a;margin-top:8px;"></div>
       </div>
     </section>
 
-    <!-- 5. SINGLE LOW-PRESSURE CTA -->
+    <!-- 5. SINGLE LOW-PRESSURE INSTAGRAM CTA -->
     <section class="card cta-card">
       <span class="kicker">No Pressure</span>
       <h2>Say hi — coffee or a walk?</h2>
       <p style="max-width:480px;margin:0 auto;">
         If this felt warm and genuine to you, I'd love to get to know you over a simple coffee or an evening walk—whenever you feel comfortable.
       </p>
-      <a class="btn-primary" href="mailto:rsaideekshith@https://gmail.com">Say Hi 👋</a>
+      <a class="btn-primary" href="https://ig.me" target="_blank" rel="noopener">
+        Say Hi on Instagram 👋
+      </a>
     </section>
 
     <footer>Ravula Sai Deekshith Reddy • Unlisted Personal Page</footer>
   </main>
 
   <script>
+    /* Drifting Champagne Stardust */
+    const canvas = document.getElementById("dustCanvas"), ctx = canvas.getContext("2d");
+    let specks = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize); resize();
+    for (let i = 0; i < 48; i++) {
+      specks.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1 + Math.random() * 2.4,
+        vy: -0.18 - Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: 0.25 + Math.random() * 0.55,
+        gold: Math.random() > 0.3
+      });
+    }
+    function animateDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of specks) {
+        s.y += s.vy; s.x += s.vx;
+        if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold ? `rgba(253, 230, 138, ${s.a})` : `rgba(253, 164, 175, ${s.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+    animateDust();
+
+    /* Smooth Scroll-Reveal Observer */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".card").forEach(card => observer.observe(card));
+
+    /* Wavelength Quiz & Share */
     const ans = {
       q1: "Coffee & an easy, unhurried conversation",
       q2: "Feeling heard & understood",
@@ -214,7 +338,7 @@
     function copyShare() {
       const text = "Hey Sai! Took your wavelength quiz: " + ans.q1 + " + " + ans.q2 + " + " + ans.q3 + " ✨";
       navigator.clipboard.writeText(text);
-      document.getElementById("copyStatus").innerText = "Copied! Paste it in chat or screenshot this card.";
+      document.getElementById("copyStatus").innerText = "Copied! Paste it in Instagram DM or screenshot this card.";
     }
   </script>
 </body>
