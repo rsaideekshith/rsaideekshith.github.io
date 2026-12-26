@@ -453,6 +453,24 @@
         </div>
       </div>
 
+            <div class="q-block">
+        <div class="q-title">4. First-meet comfort zone?</div>
+        <div class="opts" id="q4">
+          <button class="opt" onclick="choose(this,'q4','A quiet Jubilee Hills / Banjara Hills specialty cafe')">☕ Quiet specialty cafe</button>
+          <button class="opt" onclick="choose(this,'q4','An evening walk by the lake with good music')">🌅 Evening walk by the lake</button>
+          <button class="opt" onclick="choose(this,'q4','A playful Table Tennis or Chess game to break the ice')">🏓 Table Tennis / Chess icebreaker</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">5. Best kind of first conversation?</div>
+        <div class="opts" id="q5">
+          <button class="opt" onclick="choose(this,'q5','Travel stories, food spots & random laughs')">🌍 Travel stories &amp; laughs</button>
+          <button class="opt" onclick="choose(this,'q5','Life goals, passions & what excites us')">🚀 Passions &amp; life goals</button>
+          <button class="opt" onclick="choose(this,'q5','Effortless banter with zero awkward silence')">✨ Effortless banter</button>
+        </div>
+      </div>
+
       <button class="btn-primary" onclick="showWavelength()">See Our Wavelength ✨</button>
 
       <div id="waveResult" class="result-box">
@@ -460,6 +478,29 @@
         <p id="waveSummary" style="color:#f5f5f4;font-size:0.94rem;margin-bottom:12px;"></p>
         <button class="btn-secondary" onclick="copyShare()">📋 Copy Result to Share (or Screenshot!)</button>
         <div id="copyStatus" style="font-size:0.82rem;color:#fde68a;margin-top:8px;"></div>
+      </div>
+    </section>
+
+    
+    <!-- FIRST-MEET IDEA ROULETTE & RAPID FIRE -->
+    <section class="card">
+      <span class="kicker">Zero Awkwardness • First-Meet Icebreakers</span>
+      <h2>Not sure what we should do first?</h2>
+      <p style="margin-bottom:16px;">Spin the wheel for a casual, zero-pressure first-meet idea—or tap your rapid-fire picks below.</p>
+
+      <div style="text-align:center;padding:22px;border-radius:18px;background:rgba(9,6,8,0.58);border:1px solid rgba(251,191,36,0.3);margin-bottom:20px;">
+        <div id="meetDisplay" style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:#fef3c7;font-weight:700;min-height:44px;margin-bottom:12px;">
+          ✨ Tap to Spin a First-Meet Idea ✨
+        </div>
+        <button class="btn-secondary" onclick="spinFirstMeet()">🎲 Spin First-Meet Idea</button>
+      </div>
+
+      <div class="q-title" style="margin-bottom:10px;">Quick "This or That" (Tap your side):</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+        <button class="opt" onclick="this.classList.toggle('selected')">☀️ Early Morning Walk &amp; Filter Coffee</button>
+        <button class="opt" onclick="this.classList.toggle('selected')">🌙 Late-Evening Drive &amp; Gelato</button>
+        <button class="opt" onclick="this.classList.toggle('selected')">♟️ Calm Chess Strategy</button>
+        <button class="opt" onclick="this.classList.toggle('selected')">🏓 Fast Table Tennis Rallies</button>
       </div>
     </section>
 
@@ -520,7 +561,9 @@
     const ans = {
       q1: "Coffee & an easy, unhurried conversation",
       q2: "Feeling heard & understood",
-      q3: "Active morning + slow brunch"
+      q3: "Active morning + slow brunch",
+      q4: "Quiet specialty cafe",
+      q5: "Effortless banter"
     };
     function choose(btn, group, text) {
       document.querySelectorAll("#" + group + " .opt").forEach(b => b.classList.remove("selected"));
@@ -531,10 +574,10 @@
       const box = document.getElementById("waveResult");
       box.style.display = "block";
       document.getElementById("waveSummary").innerText =
-        "Your vibe: " + ans.q1 + " • " + ans.q2 + " • " + ans.q3 + ". Looks like we'd get along effortlessly.";
+        "Your vibe: " + ans.q1 + " • " + ans.q2 + " • " + ans.q4 + " • " + ans.q5 + ". Looks like our first meet would be effortless!";
     }
     function copyShare() {
-      const text = "Hey Sai! Took your wavelength quiz: " + ans.q1 + " + " + ans.q2 + " + " + ans.q3 + " ✨";
+      const text = "Hey Sai! Took your wavelength quiz: " + ans.q1 + " | " + ans.q4 + " | " + ans.q5 + " ✨";
       navigator.clipboard.writeText(text);
       document.getElementById("copyStatus").innerText = "Copied! Paste it in Instagram DM or screenshot this card.";
     }
@@ -729,6 +772,27 @@
         label.innerText = "Play Soft Piano";
         clearInterval(chordTimer);
       }
+    }
+
+    const firstMeets = [
+      "☕ Specialty Coffee & Pastries at a quiet Jubilee Hills cafe",
+      "🏓 Friendly 15-minute Table Tennis rally + fresh fruit smoothies",
+      "🌅 Sunset walk by Durgam Cheruvu & good conversations",
+      "♟️ Casual Chess over iced matcha / artisanal coffee",
+      "🌙 Scenic evening drive with your favorite playlist & gelato"
+    ];
+    function spinFirstMeet() {
+      const el = document.getElementById("meetDisplay");
+      let ticks = 0;
+      const t = setInterval(() => {
+        el.innerText = firstMeets[Math.floor(Math.random() * firstMeets.length)];
+        ticks++;
+        if (ticks > 12) {
+          clearInterval(t);
+          releaseBalloons(10);
+          el.innerHTML = el.innerText + '<div style="font-family:Plus Jakarta Sans,sans-serif;font-size:0.8rem;color:#fda4af;margin-top:6px;">Screenshot this &amp; DM it to Sai if you are up for it!</div>';
+        }
+      }, 85);
     }
   </script>
 </body>
