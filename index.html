@@ -235,6 +235,25 @@
     .card.visible .fact-pill:nth-child(3), .card.visible .photo-item:nth-child(3), .card.visible .ice-card:nth-child(3), .card.visible .q-block:nth-child(3) { transition-delay: 0.28s; }
     .card.visible .fact-pill:nth-child(4) { transition-delay: 0.36s; }
     .card.visible .fact-pill:nth-child(5) { transition-delay: 0.44s; }
+
+    /* Floating Luxury Music Pill */
+    #musicPill {
+      position: fixed; bottom: 20px; right: 20px; z-index: 998;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer;
+      background: rgba(18, 10, 15, 0.82); backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    #musicPill:hover { transform: translateY(-2px); border-color: #fde68a; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars span { width: 2.5px; height: 4px; background: #fbbf24; border-radius: 2px; transition: height 0.2s; }
+    #musicPill.playing .eq-bars span:nth-child(1) { animation: eq 0.8s infinite alternate; }
+    #musicPill.playing .eq-bars span:nth-child(2) { animation: eq 0.6s infinite alternate 0.2s; }
+    #musicPill.playing .eq-bars span:nth-child(3) { animation: eq 0.9s infinite alternate 0.4s; }
+    @keyframes eq { from { height: 3px; } to { height: 12px; } }
   </style>
 </head>
 <body>
@@ -242,6 +261,12 @@
   <div class="aurora"></div>
   <canvas id="dustCanvas"></canvas>
   <div id="balloonLayer"></div>
+
+  <button id="musicPill" onclick="toggleMusic()" aria-label="Toggle ambient piano music">
+    <span class="eq-bars"><span></span><span></span><span></span></span>
+    <span id="musicLabel">Play Soft Piano</span>
+  </button>
+
 
   <main class="wrap">
     <!-- 1. WARM LUXURY INTRO & REAL-LIFE FACTS -->
@@ -521,6 +546,55 @@
         }
       }
     }, { passive: true });
+
+    /* Gentle Built-in Ambient Piano Synthesizer (Zero External Files) */
+    let audioCtx = null, isPlaying = false, chordTimer = null;
+    const chords = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 349.23], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+    let chordIdx = 0;
+
+    function playWarmChord() {
+      if (!isPlaying || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const notes = chords[chordIdx % chords.length];
+      chordIdx++;
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + i * 0.14 + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 3.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.14);
+        osc.stop(now + i * 0.14 + 3.8);
+      });
+    }
+
+    function toggleMusic() {
+      const pill = document.getElementById("musicPill");
+      const label = document.getElementById("musicLabel");
+      if (!isPlaying) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isPlaying = true;
+        pill.classList.add("playing");
+        label.innerText = "Piano Playing";
+        playWarmChord();
+        chordTimer = setInterval(playWarmChord, 3800);
+      } else {
+        isPlaying = false;
+        pill.classList.remove("playing");
+        label.innerText = "Play Soft Piano";
+        clearInterval(chordTimer);
+      }
+    }
   </script>
 </body>
 </html>
