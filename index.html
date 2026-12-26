@@ -289,6 +289,41 @@
       40% { transform: scale(1.15) translateY(-25px); opacity: 0.9; }
       100% { transform: scale(0.5) translateY(-55px); opacity: 0; }
     }
+
+    /* Multi-Atmosphere Visual Effects */
+    .fx-snow {
+      position: absolute; top: -20px; border-radius: 50%;
+      background: radial-gradient(circle, #fffbeb 0%, rgba(253, 230, 138, 0.4) 70%, transparent 100%);
+      box-shadow: 0 0 8px rgba(254, 243, 199, 0.6);
+      animation: fallDown linear forwards;
+    }
+    .fx-petal {
+      position: absolute; top: -25px; border-radius: 150% 0 150% 0;
+      background: linear-gradient(135deg, rgba(254, 205, 211, 0.85), rgba(225, 29, 72, 0.45));
+      animation: petalFlutter linear forwards;
+    }
+    .fx-firefly {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, rgba(245, 158, 11, 0.3) 65%, transparent 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+      animation: fireflyGlow ease-in-out forwards;
+    }
+    @keyframes fallDown {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(110vh) translateX(35px); opacity: 0; }
+    }
+    @keyframes petalFlutter {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      50% { transform: translateY(55vh) translateX(-30px) rotate(180deg); }
+      100% { transform: translateY(112vh) translateX(25px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes fireflyGlow {
+      0% { transform: scale(0.4) translateY(0); opacity: 0; }
+      40% { transform: scale(1.15) translateY(-25px); opacity: 0.9; }
+      100% { transform: scale(0.5) translateY(-55px); opacity: 0; }
+    }
   </style>
 </head>
 <body>
