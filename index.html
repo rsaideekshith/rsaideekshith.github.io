@@ -504,6 +504,31 @@
       </div>
     </section>
 
+    
+    <!-- HONEST Q&A FOR FIRST-TIME VISITORS -->
+    <section class="card">
+      <span class="kicker">Get To Know Me Faster • Tap Any Question</span>
+      <h2>Things you might wonder before saying hi</h2>
+      <p style="margin-bottom:16px;">First meets are always better when there's zero mystery—tap any question below for an honest answer:</p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="ice-card" style="text-align:left;padding:16px 20px;" onclick="toggleQA(this, 'What does an ideal Sunday look like for you?', 'A slow morning without alarms, a good workout or Table Tennis session, a clean home-cooked meal, and an unhurried evening drive or coffee with someone whose company feels effortless.')">
+          <strong style="color:#fde68a;font-size:0.95rem;">☀️ What does an ideal Sunday look like for you?</strong>
+          <div class="qa-ans" style="display:none;margin-top:8px;color:#e7e5e4;font-size:0.88rem;line-height:1.6;"></div>
+        </div>
+
+        <div class="ice-card" style="text-align:left;padding:16px 20px;" onclick="toggleQA(this, 'How do you handle busy workdays or stress?', 'Very calmly. Chess taught me not to rush under pressure—I take a deep breath, go for a walk or hit a few Table Tennis rallies to reset, and never bring work frustration into personal relationships.')">
+          <strong style="color:#fde68a;font-size:0.95rem;">🧘 How do you handle busy workdays or stress?</strong>
+          <div class="qa-ans" style="display:none;margin-top:8px;color:#e7e5e4;font-size:0.88rem;line-height:1.6;"></div>
+        </div>
+
+        <div class="ice-card" style="text-align:left;padding:16px 20px;" onclick="toggleQA(this, 'What is your biggest green flag in a relationship?', 'Consistency and emotional safety. Saying what I mean, showing up when it matters, being 100% transparent, and making sure my partner always feels heard, respected, and valued.')">
+          <strong style="color:#fde68a;font-size:0.95rem;">💚 What is your biggest green flag in a relationship?</strong>
+          <div class="qa-ans" style="display:none;margin-top:8px;color:#e7e5e4;font-size:0.88rem;line-height:1.6;"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. SINGLE LOW-PRESSURE INSTAGRAM CTA -->
     <section class="card cta-card">
       <span class="kicker">No Pressure</span>
@@ -793,6 +818,17 @@
           el.innerHTML = el.innerText + '<div style="font-family:Plus Jakarta Sans,sans-serif;font-size:0.8rem;color:#fda4af;margin-top:6px;">Screenshot this &amp; DM it to Sai if you are up for it!</div>';
         }
       }, 85);
+    }
+
+    function toggleQA(card, q, ansText) {
+      const box = card.querySelector(".qa-ans");
+      const isOpen = box.style.display === "block";
+      box.style.display = isOpen ? "none" : "block";
+      box.innerText = ansText;
+      if (!isOpen) {
+        card.classList.add("flipped");
+        releaseBalloons(4);
+      }
     }
   </script>
 </body>
