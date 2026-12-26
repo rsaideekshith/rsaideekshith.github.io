@@ -190,6 +190,41 @@
       </div>
     </section>
 
+    
+    <section class="card">
+      <span class="section-kicker">Interactive Date Concierge • Spin To Unlock</span>
+      <h2 class="section-title">Golden Boy's Date Night Roulette</h2>
+      <p style="color:#cbd5e1;font-size:0.95rem;margin-bottom:18px;">Not sure where we should go first? Tap the button below and let fate pick our unforgettable evening:</p>
+      <div style="text-align:center;padding:26px;border-radius:20px;background:rgba(6,2,5,0.65);border:1px solid rgba(251,191,36,0.35);">
+        <div id="rouletteDisplay" style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:#fef08a;font-weight:700;min-height:48px;margin-bottom:16px;">
+          ✨ Tap to Reveal Our Mystery Date ✨
+        </div>
+        <button class="btn-seal" onclick="spinDate()">🎲 Spin Our Dream Date</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="section-kicker">VIP Privileges • Tap To Claim</span>
+      <h2 class="section-title">Golden Boy's Exclusive Love Passes</h2>
+      <div class="grid-3">
+        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '🏓 VIP Table Tennis Rematch (You Pick the Rules!)')">
+          <span class="pillar-icon">🎟️</span>
+          <h3>Pass #01: Court Advantage</h3>
+          <p>Tap to claim a Table Tennis showdown where Golden Boy plays left-handed just for you.</p>
+        </div>
+        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '♟️ Grandmaster Dinner Pass')">
+          <span class="pillar-icon">👑</span>
+          <h3>Pass #02: Queen's Gambit</h3>
+          <p>Tap to claim a candlelit healthy gourmet dinner—win or lose on the chessboard.</p>
+        </div>
+        <div class="pillar" style="cursor:pointer;text-align:center;" onclick="claimPass(this, '✈️ Spontaneous Weekend Escape')">
+          <span class="pillar-icon">✨</span>
+          <h3>Pass #03: Sunset Getaway</h3>
+          <p>Tap to unlock a scenic weekend escape planned 100% by Ravula Sai Deekshith Reddy.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="finale">
       <span class="section-kicker" style="color:#fde68a;">The Final Deployment</span>
       <h2>Will You Marry Ravula Sai Deekshith Reddy?</h2>
@@ -252,6 +287,34 @@
         setTimeout(() => el.remove(), 5200);
       }
     }
+  
+    const dates = [
+      "🥂 Sunset Rooftop Lounge & Stargazing with Golden Boy",
+      "♟️ Cozy Artisan Coffee & Chess Match (Winner Picks Dessert!)",
+      "🏓 Friendly Table Tennis Rally + Fresh Smoothie Bar",
+      "🌙 Midnight Long Drive, Favorite Music & Gelato",
+      "🕯️ Private Candlelight Dinner & Deep Conversations"
+    ];
+    function spinDate() {
+      const el = document.getElementById("rouletteDisplay");
+      let count = 0;
+      const timer = setInterval(() => {
+        el.innerText = dates[Math.floor(Math.random() * dates.length)];
+        count++;
+        if (count > 12) {
+          clearInterval(timer);
+          celebrate(false);
+          el.innerHTML = el.innerText + '<div style="font-family:Plus Jakarta Sans,sans-serif;font-size:0.82rem;color:#fda4af;margin-top:8px;">📸 Screenshot this &amp; send to Golden Boy to lock it in!</div>';
+        }
+      }, 90);
+    }
+    function claimPass(card, title) {
+      celebrate(false);
+      card.style.borderColor = "#fde68a";
+      card.style.background = "linear-gradient(135deg, rgba(245,158,11,0.22), rgba(244,63,94,0.25))";
+      card.innerHTML = '<span class="pillar-icon">✅</span><h3 style="color:#fef08a;">Unlocked!</h3><p style="color:#fff1f2;">' + title + '<br/><strong style="color:#fde68a;">Valid Forever with Golden Boy</strong></p>';
+    }
+
   </script>
 </body>
 </html>
